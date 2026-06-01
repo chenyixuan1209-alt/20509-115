@@ -110,7 +110,7 @@
         </div>
     </section>
 
-    <!-- 主題內容區塊 -->
+    <!-- 主主題內容區塊 -->
     <section id="intro" class="py-20 bg-white/30">
         <div class="max-w-6xl mx-auto px-6">
             <h2 class="text-3xl font-bold mb-12 text-center serif">台灣藝文三大核心</h2>
@@ -146,21 +146,24 @@
     <!-- 執行檔下載區塊 -->
     <section id="download" class="py-20 px-6">
         <div class="max-w-2xl mx-auto text-center">
-            <div class="bg-slate-900 text-white p-12 rounded-[2rem] shadow-2xl relative overflow-hidden">
-                <!-- 裝飾背景 -->
-                <div class="absolute top-0 right-0 w-32 h-32 bg-orange-500/20 rounded-full blur-3xl -mr-10 -mt-10"></div>
+            <!-- 已將背景改為玻璃光澤 (glass-card) 及深灰色文字 (text-slate-800)，完全去除原本的黑底 -->
+            <div class="glass-card text-slate-800 p-12 rounded-[2rem] relative overflow-hidden">
+                <!-- 裝飾背景（調整為柔和的光暈效果） -->
+                <div class="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
+                <div class="absolute bottom-0 left-0 w-32 h-32 bg-blue-500/5 rounded-full blur-3xl -ml-10 -mb-10"></div>
                 
-                <h2 class="text-3xl font-bold mb-4 serif">專案成果下載</h2>
-                <p class="text-slate-400 mb-10 text-sm tracking-wide">包含完整書面報告、數據模型與研究原始碼</p>
+                <h2 class="text-3xl font-bold mb-4 serif text-slate-800">專案成果下載</h2>
+                <p class="text-slate-500 mb-10 text-sm tracking-wide">包含完整書面報告、數據模型與研究原始碼</p>
                 
-                <button onclick="handleDownload()" class="btn-download bg-orange-500 text-white px-10 py-4 rounded-full font-bold flex items-center justify-center mx-auto space-x-3">
+                <!-- 下載按鈕超連結指向 111.exe 檔案 -->
+                <a href="111.exe" download="111.exe" onclick="handleDownload()" class="btn-download bg-orange-500 hover:bg-orange-600 text-white px-10 py-4 rounded-full font-bold flex items-center justify-center mx-auto space-x-3 w-fit cursor-pointer shadow-md">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
                         <path d="M8 5a.5.5 0 0 1 .5.5v3.793l1.146-1.147a.5.5 0 0 1 .708.708l-2 2a.5.5 0 0 1-.708 0l-2-2a.5.5 0 1 1 .708-.708L7.5 9.293V5.5A.5.5 0 0 1 8 5z"/>
                         <path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zm0 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3z"/>
-                    </style>
-                    <span>下載專案執行檔 (.zip)</span>
-                </button>
-                <p class="mt-6 text-xs text-slate-500">版本：v1.0.4 | 檔案大小：45.2 MB</p>
+                    </svg>
+                    <span>下載專案執行檔 (111.exe)</span>
+                </a>
+                <p class="mt-6 text-xs text-slate-400">版本：v1.0.4 | 檔案大小：45.2 MB</p>
             </div>
         </div>
     </section>
@@ -176,7 +179,7 @@
     </div>
 
     <script>
-        // --- 動畫背景 Logic ---
+        // --- 動態背景 Logic ---
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
@@ -233,16 +236,15 @@
 
         // --- 下載按鈕處理 ---
         function handleDownload() {
-            window.location.href = "111.exe";
             const toast = document.getElementById('toast');
             toast.style.opacity = '1';
             
-            // 模擬下載延遲
+            // 模擬提示框顯示 3 秒後自動消失
             setTimeout(() => {
                 toast.style.opacity = '0';
-                // 這裡在實際環境中可以替換成 window.location.href = 'your_file.zip';
-                console.log('專案檔案下載中...');
             }, 3000);
+            
+            console.log('專案檔案 111.exe 下載中...');
         }
 
         // 初始化
